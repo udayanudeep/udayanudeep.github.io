@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560">
-<defs>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.layer{animation:float 5s ease-in-out infinite alternate}
+.lower{animation-delay:-3s;animation-duration:4s}
+.flow{stroke:#ffb98d;stroke-width:3;stroke-dasharray:12 68;animation:travel 3s linear infinite}
+@keyframes travel{to{stroke-dashoffset:-160}}
+@keyframes float{to{transform:translateY(-15px)}}
+}
+</style><defs>
  <pattern id="grid" width="80" height="44" patternUnits="userSpaceOnUse">
  <path d="M0 0L80 44M0 44L80 0" stroke="#dddcd7" stroke-width=".9"/>
  <circle cx="40" cy="22" r="1.6" fill="#c2c2bc"/></pattern>
@@ -23,9 +31,9 @@
 </defs>
 <rect width="600" height="560" fill="url(#grid)" mask="url(#mask)"/>
 <g fill="none" stroke="#fa570f" stroke-width="2" stroke-linejoin="round">
-<path d="M47 248l86 -47 130 72M541 173l-78 43v60l-83 46M69 395l109 -60M533 405l-78 -43 -103 57"/>
+<path id="wires" d="M47 248l86 -47 130 72M541 173l-78 43v60l-83 46M69 395l109 -60M533 405l-78 -43 -103 57"/>
 </g>
-<use href="#node" x="47" y="248"/><use href="#node" x="541" y="173"/><use href="#node" x="69" y="395"/><use href="#node" x="533" y="405"/>
+<use href="#wires" class="flow" fill="none"/><use href="#node" x="47" y="248"/><use href="#node" x="541" y="173"/><use href="#node" x="69" y="395"/><use href="#node" x="533" y="405"/>
 <use href="#plus" x="120" y="110"/><use href="#plus" x="480" y="88"/><use href="#plus" x="560" y="308"/><use href="#plus" x="160" y="484"/>
 <g transform="translate(300 365)">
 <use href="#top" y="61" fill="#24231e" opacity=".33" filter="url(#blur)"/>
@@ -33,14 +41,14 @@
 <use href="#vents" color="#484946"/><use href="#led" fill="#ff6c25"/>
 </g>
 <path d="M149 166v201M451 166v201M300 242v208" stroke="#767671" stroke-width="1.4" stroke-dasharray="5 5"/>
-<g transform="translate(300 263)">
+<g transform="translate(300 263)"><g class="layer lower">
 <use href="#body" fill="url(#light)"/><use href="#top" fill="#fff" stroke="#d3d4d0"/>
 <use href="#top" transform="translate(0 -13) scale(.85)" opacity=".28" filter="url(#blur)"/>
 <use href="#vents" color="#747571"/><use href="#led" fill="#353632"/>
 </g>
-<g transform="translate(300 151)">
+</g><g transform="translate(300 151)"><g class="layer">
 <use href="#body" fill="url(#hot)"/><use href="#top" fill="url(#orange)" stroke="#ff9b59" stroke-width="1.4"/>
 <use href="#top" transform="scale(.91)" fill="none" stroke="#ffb07b" stroke-width="1.3"/>
 <use href="#vents" color="#8f2c07"/><use href="#led" fill="white"/>
 <path d="M-58 -16L-8 0 -58 18M-7 28L53 8" stroke="white" stroke-width="13" fill="none" stroke-linejoin="round"/>
-</g></svg>
+</g></g></svg>

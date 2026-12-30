@@ -7,6 +7,9 @@
 <meta name="description" content="Udaya Anudeep, a senior DevOps and site reliability engineer in Hyderabad. Explore my work on GitHub Actions, infrastructure automation and production reliability.">
 <link rel="icon" href="stack.svg">
 <link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{document.documentElement.dataset.theme=localStorage.theme||'system'}catch{}</script>
+<script defer src="portfolio.js"></script>
+<link rel="stylesheet" href="icons.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -16,20 +19,22 @@
 </defs></svg>
 <header><div class="wrap bar">
 <a class="logo" href="#top" aria-label="Udaya Anudeep home">UA<span>.</span></a>
-<nav aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav>
-<a class="button dark" href="#contact">Get in touch <svg><use href="#arrow"/></svg></a>
+<nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav>
+<div class="controls">
+<label class="theme" title="Color theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></svg><select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<a class="button dark" href="#contact">Get in touch <svg><use href="#arrow"/></svg></a></div>
 </div></header>
 <main class="wrap">
 <section id="about">
 <div class="hero">
 <div>
-<div class="status">Open to work</div>
+<div class="status">Open to work <time></time></div>
 <h1>Udaya<br>Anudeep<span>.</span></h1>
 <h2>Senior DevOps Engineer <span>/</span> SRE</h2>
-<p>I build CI/CD platforms, automate infrastructure and keep production systems reliable for a global bank. Based in Hyderabad, India.</p>
+<p>I build CI/CD platforms, automate infrastructure and keep production systems reliable for a global bank.</p>
 <div class="actions">
 <a class="button primary" href="Udaya_Anudeep_Resume.pdf" download><svg><use href="#download"/></svg>Download résumé</a>
-<a class="button" href="#projects">View projects <svg style="transform:rotate(135deg)"><use href="#arrow"/></svg></a>
+<a class="button preview" href="Udaya_Anudeep_Resume.pdf">Preview résumé <svg><use href="#arrow"/></svg></a>
 </div></div>
 <img src="stack.svg" width="600" height="560" alt="">
 </div>
@@ -40,39 +45,51 @@
 <div><b>80<span>%</span></b>Shorter maintenance windows</div>
 </div>
 </section>
+<section id="work" class="block">
+<div class="label">Case studies</div><h2>Engineering impact</h2>
+<div class="cases">
+<div><h3>Shorter maintenance windows</h3><p>Routine patching took up much of the maintenance window across 2,000+ Windows and RHEL servers.</p><p>I used GitHub workflows to run Ansible playbooks and shell scripts for repeatable tasks. The automation cut maintenance time by 80%.</p></div>
+<div><h3>One release process for 100+ apps</h3><p>As teams moved off Bamboo and Bitbucket, each application needed a reliable way to build, scan and deploy.</p><p>I led the move to reusable GitHub Actions workflows with shared security checks. The wider platform supports over 15,000 repositories.</p></div>
+</div>
+<div class="pipeline"><div class="label">CI/CD walkthrough</div>
+<div class="stages" aria-label="Release stages" role="group"><button aria-pressed="true" data-text="A push starts a GitHub Actions workflow. A self-hosted runner checks out the code and builds the application."><i>01</i>Build</button><button aria-pressed="false" data-text="Automated tests check the build. A failing test stops the workflow before it can reach production."><i>02</i>Test</button><button aria-pressed="false" data-text="SonarQube checks the code for quality and security issues. The build must pass the quality gate to proceed."><i>03</i>Scan</button><button aria-pressed="false" data-text="Ansible applies the release to the target servers using the same playbook for each environment."><i>04</i>Deploy</button><button aria-pressed="false" data-text="Compare error rates, latency and resource use with the previous release in Datadog and Prometheus."><i>05</i>Monitor</button></div><p aria-live="polite"></p></div>
+</section>
 <section id="experience" class="block">
 <div class="label">Career</div><h2>Experience</h2>
 <p>Tata Consultancy Services · India and Mexico</p>
-<article><div>Dec 2025 – Present<small>Hyderabad, India</small></div><div><h3>Senior DevOps Engineer &amp; SRE</h3>
-<p>I lead DevOps delivery for Northern Trust. My team moves applications from Bamboo and Bitbucket to reusable GitHub Actions workflows with automated security checks.</p><p>I manage self-hosted runners on RHEL, Windows and cloud infrastructure. We use Ansible and shell scripts to automate maintenance across 2,000+ servers. I also lead incident calls and disaster recovery drills.</p></div></article>
-<article><div>Sep 2024 – Dec 2025<small>Guadalajara, Mexico</small></div><div><h3>DevOps Engineer &amp; Team Lead</h3><p>I led a team of 14 engineers supporting more than 500 developers. We managed Bamboo pipelines, hosted applications on Docker Swarm and automated certificate renewals with Venafi.</p></div></article>
-<article><div>Dec 2021 – Sep 2024<small>Guadalajara, Mexico</small></div><div><h3>Middleware &amp; DevOps Administrator</h3><p>I ran build and release tools alongside WebLogic and Tomcat and managed incidents, changes and configuration records in ServiceNow.</p></div></article>
-<article><div>Jun 2019 – Dec 2021<small>Hyderabad, India</small></div><div><h3>System Engineer, Middleware</h3><p>I supported 150+ Java applications on WebLogic, Tomcat, Oracle SOA and WebSphere. I wrote my first scripts to automate routine operations.</p></div></article>
+<details open><summary><div>Dec 2025 – Present<small>Hyderabad, India</small></div><h3>Senior DevOps Engineer &amp; SRE</h3></summary><div>
+<p>I lead DevOps delivery for Northern Trust. My team moves applications from Bamboo and Bitbucket to reusable GitHub Actions workflows with automated security checks.</p><p>I manage self-hosted runners on RHEL, Windows and cloud infrastructure. We use Ansible and shell scripts to automate maintenance across 2,000+ servers. I also lead incident calls and disaster recovery drills.</p></div></details>
+<details><summary><div>Sep 2024 – Dec 2025<small>Guadalajara, Mexico</small></div><h3>DevOps Engineer &amp; Team Lead</h3></summary><div><p>I led a team of 14 engineers supporting more than 500 developers. We managed Bamboo pipelines, hosted applications on Docker Swarm and automated certificate renewals with Venafi.</p></div></details>
+<details><summary><div>Dec 2021 – Sep 2024<small>Guadalajara, Mexico</small></div><h3>Middleware &amp; DevOps Administrator</h3></summary><div><p>I ran build and release tools alongside WebLogic and Tomcat and managed incidents, changes and configuration records in ServiceNow.</p></div></details>
+<details><summary><div>Jun 2019 – Dec 2021<small>Hyderabad, India</small></div><h3>System Engineer, Middleware</h3></summary><div><p>I supported 150+ Java applications on WebLogic, Tomcat, Oracle SOA and WebSphere. I wrote my first scripts to automate routine operations.</p></div></details>
 </section>
 <section id="projects" class="block">
 <div class="label">On GitHub</div><h2>Personal projects</h2>
 <div class="cards">
-<a href="https://github.com/udayanudeep/nook-tv"><svg viewBox="0 0 24 24"><path d="M2 4h20v14H2zM8 22h8"/></svg><svg><use href="#arrow"/></svg><h3>Free My TV</h3><small>Google TV · LG · Samsung</small><p>An ad-free TV home screen that brings together picks from your streaming apps, local weather and themes that change with the sunset.</p></a>
-<a href="https://github.com/udayanudeep/thrivo"><svg viewBox="0 0 24 24"><path d="M1 12h6l3-9 4 18 3-9h6"/></svg><svg><use href="#arrow"/></svg><h3>Thrivo</h3><small>Kotlin · Jetpack Compose</small><p>A daily view of Fitbit activity, sleep and recovery that reads data from Android Health Connect and explains how each score is calculated.</p></a>
-<a href="https://github.com/udayanudeep/sift-apple"><svg viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2zM2 10h20"/></svg><svg><use href="#arrow"/></svg><h3>Sift</h3><small>SwiftUI · macOS · iOS</small><p>A file and photo organizer with storage browsing on the Mac and photo library tools on the iPhone.</p></a>
-<a href="https://github.com/udayanudeep/widgetsmith-ai"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 14h7v7h-7zM3 14h7v7H3zM17 2v9m-4-4h9"/></svg><svg><use href="#arrow"/></svg><h3>WidgetSmith AI</h3><small>Android · Gemini Nano</small><p>Describe a home screen widget in plain language, preview it and add it to your phone. Supported devices generate widgets locally.</p></a>
+<a href="https://github.com/udayanudeep/nook-tv"><div class="art nook-tv"><img loading="lazy" src="home.png" alt="Free My TV home screen"></div><svg><use href="#arrow"/></svg><h3>Free My TV</h3><div class="tags"><i>Google TV</i><i>LG</i><i>Samsung</i></div><p>An ad-free TV home screen that brings together picks from your streaming apps, local weather and themes that change with the sunset.</p><div class="source"><i class="icon github"></i> View on GitHub</div></a>
+<a href="https://github.com/udayanudeep/thrivo"><div class="art thrivo"><img loading="lazy" src="steps.png" alt="Thrivo step counts"><img loading="lazy" src="health.png" alt="Thrivo health dashboard"></div><svg><use href="#arrow"/></svg><h3>Thrivo</h3><div class="tags"><i>Kotlin</i><i>Jetpack Compose</i></div><p>A daily view of Fitbit activity, sleep and recovery that reads data from Android Health Connect and explains how each score is calculated.</p><div class="source"><i class="icon github"></i> View on GitHub</div></a>
+<a href="https://github.com/udayanudeep/sift-apple"><div class="art sift-apple"><svg viewBox="0 0 24 24"><path d="M2 5h8l2 3h10v12H2zM2 10h20"/></svg></div><svg><use href="#arrow"/></svg><h3>Sift</h3><div class="tags"><i>SwiftUI</i><i>macOS</i><i>iOS</i></div><p>A file and photo organizer with storage browsing on the Mac and photo library tools on the iPhone.</p><div class="source"><i class="icon github"></i> View on GitHub</div></a>
+<a href="https://github.com/udayanudeep/widgetsmith-ai"><div class="art widgetsmith-ai"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 14h7v7h-7zM3 14h7v7H3zM17 2v9m-4-4h9"/></svg></div><svg><use href="#arrow"/></svg><h3>WidgetSmith AI</h3><div class="tags"><i>Android</i><i>Gemini Nano</i></div><p>Describe a home screen widget in plain language, preview it and add it to your phone. Supported devices generate widgets locally.</p><div class="source"><i class="icon github"></i> View on GitHub</div></a>
 </div>
 </section>
+<section class="block" id="activity"><div class="label">Public repositories</div><h2>GitHub activity</h2>
+<div id="feed"></div><a class="profile" href="https://github.com/udayanudeep?tab=repositories">View all repositories ↗</a></section>
 <section id="skills" class="block">
 <div class="label">Technical background</div><h2>Skills &amp; credentials</h2>
 <dl>
-<dt>CI/CD</dt><dd>GitHub Actions, GitHub Enterprise, Azure DevOps, Bamboo, Jenkins, SonarQube, Nexus</dd>
-<dt>Infrastructure</dt><dd>Azure, Terraform, Ansible, Bash, Python, Docker, Kubernetes, Podman, RHEL, Windows Server</dd>
-<dt>Observability</dt><dd>Datadog, Dynatrace, Prometheus, Splunk, ELK, Azure Log Analytics</dd>
-<dt>Middleware &amp; operations</dt><dd>WebLogic, Tomcat, WebSphere, IBM MQ, Kafka, Solace, ServiceNow, Jira, Venafi</dd>
-<dt>Microsoft certifications</dt><dd>DevOps Engineer Expert (AZ-400) · Azure Administrator (AZ-104)</dd>
+<dt>CI/CD<div class="logos"><i class="icon githubactions" title="githubactions"></i><i class="icon github" title="github"></i></div></dt><dd>GitHub Actions, GitHub Enterprise, Azure DevOps, Bamboo, Jenkins, SonarQube, Nexus</dd>
+<dt>Infrastructure<div class="logos"><i class="icon azure" title="azure"></i><i class="icon terraform" title="terraform"></i><i class="icon ansible" title="ansible"></i><i class="icon python" title="python"></i><i class="icon docker" title="docker"></i><i class="icon kubernetes" title="kubernetes"></i></div></dt><dd>Azure, Terraform, Ansible, Bash, Python, Docker, Kubernetes, Podman, RHEL, Windows Server</dd>
+<dt>Observability<div class="logos"><i class="icon prometheus" title="prometheus"></i></div></dt><dd>Datadog, Dynatrace, Prometheus, Splunk, ELK, Azure Log Analytics</dd>
+<dt>Middleware &amp; operations<div class="logos"><i class="icon tomcat" title="tomcat"></i><i class="icon jira" title="jira"></i></div></dt><dd>WebLogic, Tomcat, WebSphere, IBM MQ, Kafka, Solace, ServiceNow, Jira, Venafi</dd>
+
 <dt>Education</dt><dd>B.Tech in Electrical and Electronics Engineering, VR Siddhartha Engineering College, Vijayawada · 2019</dd>
-</dl>
+</dl><div class="certs"><div><i class="icon expert"></i><div>Microsoft Certified<br>DevOps Engineer Expert<small>AZ-400</small></div></div><div><i class="icon associate"></i><div>Microsoft Certified<br>Azure Administrator Associate<small>AZ-104</small></div></div></div>
 </section>
 </main>
 <footer id="contact"><div class="wrap">
 <div class="label">Contact</div><h2>Get in touch<span>.</span></h2>
 <a class="email" href="mailto:muvsanudeep@gmail.com">muvsanudeep@gmail.com <svg><use href="#arrow"/></svg></a>
-<div class="links"><a href="https://github.com/udayanudeep">GitHub ↗</a><a href="https://linkedin.com/in/anudeep-udaya">LinkedIn ↗</a><a href="Udaya_Anudeep_Resume.pdf">Résumé ↗</a><a href="#top">Back to top ↑</a></div>
+<button id="copy" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></svg></button><output></output>
+<div class="links"><a href="https://github.com/udayanudeep"><i class="icon github"></i> GitHub</a><a href="https://linkedin.com/in/anudeep-udaya"><i class="icon linkedin"></i> LinkedIn</a><a href="Udaya_Anudeep_Resume.pdf">Résumé ↗</a><a href="#top">Back to top ↑</a></div>
 </div></footer>
-</body></html>
+<dialog aria-label="Résumé preview"><div><a href="Udaya_Anudeep_Resume.pdf">Open PDF ↗</a><a download href="Udaya_Anudeep_Resume.pdf">Download ↓</a><button aria-label="Close preview">✕</button></div><section><img loading="lazy" src="resume-1.png" alt="Résumé page 1"><img loading="lazy" src="resume-2.png" alt="Résumé page 2"></section></dialog></body></html>
